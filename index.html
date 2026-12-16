@@ -46,9 +46,10 @@ nav a:hover{text-decoration:underline}
 .hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:800}
 .hero p{max-width:46ch;margin:14px 0 0;color:#c8d8f0}
 .tag{display:inline-block;background:var(--ball);color:#ffffff;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:99px;margin-bottom:16px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.kpis{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,.8fr);gap:16px;margin-top:28px}
 .kpis div{border-top:2px solid #c8d8f0;padding-top:8px}
-.kpis strong{display:block;font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
+.kpis strong{display:block;font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.1;overflow-wrap:normal;hyphens:none}
+#k2{font-size:clamp(20px,2.6vw,30px);white-space:nowrap}
 .kpis span{font-size:14px;color:#c8d8f0}
 .court{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(60,20,5,.35))}
 @media(max-width:780px){.hero .wrap{grid-template-columns:1fr}}
@@ -57,7 +58,7 @@ nav a:hover{text-decoration:underline}
 <div class="wrap">
 <div>
 <span class="tag">Web no oficial · hecha por un socio</span>
-<h1>Liga Social de tenis 2026-2027</h1>
+<h1>Liga Social de tenis <span style="white-space:nowrap">2026-2027</span></h1>
 <p>Clasificación, resultados y cuadro de la liga del Club de Tenis Casino de Puerto de Sagunto, con la historia de la liga desde 1981. Se actualiza a mano con las hojas que publica el club.</p>
 <div class="kpis"><div><strong id="k1"></strong><span>partidos jugados de 120</span></div><div><strong id="k2"></strong><span>líder</span></div><div><strong id="k3"></strong><span>invictos</span></div></div>
 </div>
@@ -87,6 +88,9 @@ nav a:hover{text-decoration:underline}
 </svg>
 </div>
 </header>
+<style>.aviso{background:#ff6b00;color:#fff;padding:14px max(5vw,16px)}.aviso .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;font-size:15px}.aviso b{font-weight:800}</style>
+<div class="aviso" role="note"><div class="wrap"><span><b>Avisos del club (16 dic):</b> no habrá partidas programadas hasta después de Reyes; se pueden concertar partidas entre jugadores, de cualquier jornada.</span><span>La liga acaba el 7 de marzo; después, torneo de dobles y Open Individual (final el 20 o 27 de junio).</span></div></div>
+
 
 <style>
 .stand td:first-child{font-weight:800;width:2.5em}
