@@ -82,11 +82,13 @@ nav a:hover{text-decoration:underline}
 .w3{background:#2f8a4a}.w2{background:#7cc08a}.l1{background:#e3a073}.l0{background:#c23a22}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:14px}
 .legend span{display:inline-flex;gap:6px;align-items:center}
+.mob-note{display:none}@media(max-width:600px){.mob-note{display:inline}#clasificacion .legend{display:none}#champ{font-size:13px}#champ th,#champ td{padding:7px 5px}#champ td:first-child{white-space:nowrap}nav .wrap{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding-block:8px;scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}nav b{white-space:nowrap;font-size:14px;flex-shrink:0;margin-right:6px}nav a{white-space:nowrap;font-size:14px;flex-shrink:0}}
+@media(max-width:600px){#stand th:nth-child(n+4):nth-child(-n+7),#stand td:nth-child(n+4):nth-child(-n+7),#stand th:nth-child(11),#stand td:nth-child(11){display:none}#stand th,#stand td{padding:8px 6px}#stand td:nth-child(2){white-space:normal}}
 </style>
 <section class="band" id="clasificacion"><div class="wrap">
 <h2 id="st-title">Clasificación</h2>
-<p class="lead" id="st-lead">Copia de la clasificación oficial que publica el club. G3 = gana 2-0 (3 puntos), G2 = gana 2-1 (2), P1 = pierde 1-2 (1), P0 = pierde 0-2 (0). DIF = juegos ganados menos perdidos; % = puntos sumados sobre puntos posibles.</p>
-<div class="scroll"><table class="stand stack" id="stand"><thead><tr><th>Pos</th><th>Jugador</th><th class="n">J</th><th class="n">G3</th><th class="n">G2</th><th class="n">P1</th><th class="n">P0</th><th class="n">PT</th><th class="n">DIF</th><th class="n">%</th><th>Últimos</th></tr></thead><tbody></tbody></table></div>
+<p class="lead" id="st-lead">Copia de la clasificación oficial que publica el club. G3 = gana 2-0 (3 puntos), G2 = gana 2-1 (2), P1 = pierde 1-2 (1), P0 = pierde 0-2 (0). DIF = juegos ganados menos perdidos; % = puntos sumados sobre puntos posibles.<span class="mob-note"> En el móvil se ven las columnas principales; gira el teléfono o usa el ordenador para verlas todas.</span></p>
+<div class="scroll"><table class="stand" id="stand"><thead><tr><th>Pos</th><th>Jugador</th><th class="n">J</th><th class="n">G3</th><th class="n">G2</th><th class="n">P1</th><th class="n">P0</th><th class="n">PT</th><th class="n">DIF</th><th class="n">%</th><th>Últimos</th></tr></thead><tbody></tbody></table></div>
 <div class="legend"><span><i class="w3" style="width:12px;height:12px;border-radius:50%;display:inline-block"></i>Gana 2-0</span><span><i class="w2" style="width:12px;height:12px;border-radius:50%;display:inline-block"></i>Gana 2-1</span><span><i class="l1" style="width:12px;height:12px;border-radius:50%;display:inline-block"></i>Pierde 1-2</span><span><i class="l0" style="width:12px;height:12px;border-radius:50%;display:inline-block"></i>Pierde 0-2</span></div>
 </div></section>
 
@@ -194,7 +196,7 @@ select{min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radiu
 <h2>Historia de la liga</h2>
 <p class="lead">Campeones y subcampeones de la Liga Social desde 1981/82, según el histórico del club, con los títulos de cada jugador en liga, Open individual, dobles y equipos.</p>
 <div class="cols">
-<div><div class="scroll"><table class="champ stack" id="champ"><thead><tr><th>Temporada</th><th>Campeón de liga</th><th>Subcampeón</th><th>Open individual</th></tr></thead><tbody></tbody></table></div></div>
+<div><div class="scroll"><table class="champ" id="champ"><thead><tr><th>Temporada</th><th>Campeón de liga</th><th>Subcampeón</th><th>Open individual</th></tr></thead><tbody></tbody></table></div></div>
 <div><h3 style="margin-top:0">Más títulos</h3><div id="bars"></div>
 <div class="legend"><span><i class="bl" style="width:12px;height:12px;display:inline-block;border-radius:2px"></i>Liga</span><span><i class="bo" style="width:12px;height:12px;display:inline-block;border-radius:2px"></i>Open</span><span><i class="bd" style="width:12px;height:12px;display:inline-block;border-radius:2px"></i>Dobles</span><span><i class="bt" style="width:12px;height:12px;display:inline-block;border-radius:2px"></i>Equipos</span></div>
 <h3>Liga 2025-2026, final</h3><div class="scroll"><table class="mini" id="s2"><thead><tr><th>Pos</th><th>Jugador</th><th class="n">PJ</th><th class="n">Pts</th><th class="n">Sets ±</th></tr></thead><tbody></tbody></table></div>
