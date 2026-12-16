@@ -51,7 +51,7 @@ nav a:hover{text-decoration:underline}
 .kpis strong{display:block;font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.1;overflow-wrap:normal;hyphens:none}
 #k2{font-size:clamp(20px,2.6vw,30px);white-space:nowrap}
 .kpis span{font-size:14px;color:#c8d8f0}
-.court{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(60,20,5,.35))}
+.court{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px;box-shadow:0 18px 40px rgba(0,10,40,.45)}
 @media(max-width:780px){.hero .wrap{grid-template-columns:1fr}}
 </style>
 <header class="band hero">
@@ -60,37 +60,14 @@ nav a:hover{text-decoration:underline}
 <span class="tag">Web no oficial · hecha por un socio</span>
 <h1>Liga Social de tenis <span style="white-space:nowrap">2026-2027</span></h1>
 <p>Clasificación, resultados y cuadro de la liga del Club de Tenis Casino de Puerto de Sagunto, con la historia de la liga desde 1981. Se actualiza a mano con las hojas que publica el club.</p>
-<div class="kpis"><div><strong id="k1"></strong><span>partidos jugados de 120</span></div><div><strong id="k2"></strong><span>líder</span></div><div><strong id="k3"></strong><span>invictos</span></div></div>
+<div class="kpis"><div><strong id="k1"></strong><span>partidos jugados de 120 totales</span></div><div><strong id="k2"></strong><span>líder</span></div><div><strong id="k3"></strong><span>jugadores invictos</span></div></div>
 </div>
-<svg class="court" viewBox="0 0 600 420" role="img" aria-label="Pista dura de asfalto vista en perspectiva, roja con exterior verde oscuro, con red y una pelota">
-<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8432f"/><stop offset="1" stop-color="#a8331f"/></linearGradient>
-<radialGradient id="g2" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#f3ff8a"/><stop offset="1" stop-color="#bfd62c"/></radialGradient></defs>
-<polygon points="120,10 480,10 600,420 0,420" fill="#1f4a35"/>
-<polygon points="150,40 450,40 590,400 10,400" fill="url(#g1)"/>
-<polygon points="150,40 450,40 590,400 10,400" fill="none" stroke="#ffffff" stroke-width="5"/>
-<polygon points="185,40 415,40 528,400 72,400" fill="none" stroke="#ffffff" stroke-width="3"/>
-<line x1="300" y1="40" x2="300" y2="128" stroke="#ffffff" stroke-width="3"/>
-<line x1="300" y1="250" x2="300" y2="400" stroke="#ffffff" stroke-width="3"/>
-<line x1="163" y1="128" x2="437" y2="128" stroke="#ffffff" stroke-width="3"/>
-<line x1="114" y1="250" x2="486" y2="250" stroke="#ffffff" stroke-width="3"/>
-<polygon points="92,180 508,180 512,206 88,206" fill="#2a1c14" opacity=".25"/>
-<rect x="84" y="150" width="432" height="30" fill="none" stroke="#2a1c14" stroke-width="2"/>
-<g stroke="#2a1c14" stroke-width="1" opacity=".55">
-<line x1="84" y1="158" x2="516" y2="158"/><line x1="84" y1="166" x2="516" y2="166"/><line x1="84" y1="174" x2="516" y2="174"/>
-</g>
-<rect x="84" y="146" width="432" height="7" fill="#ffffff"/>
-<rect x="76" y="140" width="8" height="66" fill="#2a1c14"/><rect x="516" y="140" width="8" height="66" fill="#2a1c14"/>
-<ellipse cx="380" cy="328" rx="22" ry="6" fill="#001f5c" opacity=".45"/>
-<circle cx="372" cy="300" r="20" fill="url(#g2)"/>
-<path d="M356 290 q16 10 32 0" fill="none" stroke="#fffef0" stroke-width="2.5"/>
-<path d="M356 312 q16 -10 32 0" fill="none" stroke="#fffef0" stroke-width="2.5"/>
-</svg>
+<img class="court" src="foto.jpg" alt="Pista de tenis dura roja con exterior verde, junto al mar al atardecer, con raqueta y pelota" width="1800" height="1016">
 </div>
 </header>
 <style>.aviso{background:#ff6b00;color:#fff;padding:14px max(5vw,16px)}.aviso .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;font-size:15px}.aviso b{font-weight:800}</style>
 <div class="aviso" role="note"><div class="wrap"><span><b>Avisos del club (16 dic):</b> no habrá partidas programadas hasta después de Reyes; se pueden concertar partidas entre jugadores, de cualquier jornada.</span><span>La liga acaba el 7 de marzo; después, torneo de dobles y Open Individual (final el 20 o 27 de junio).</span></div></div>
-<style>.foto{position:relative;height:clamp(200px,32vw,420px);overflow:hidden;background:#001f5c}.foto img{width:100%;height:100%;object-fit:cover;display:block}.foto span{position:absolute;right:12px;bottom:8px;font-size:12px;color:#fff;opacity:.8;text-shadow:0 1px 3px #000}</style>
-<figure class="foto" style="margin:0"><img src="foto.jpg" alt="Pista de tenis dura roja con exterior verde, junto al mar al atardecer, con raqueta y pelota" loading="lazy"><span>Imagen ilustrativa</span></figure>
+
 
 
 
