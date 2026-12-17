@@ -33,6 +33,9 @@ button,select,input{font:inherit;font-size:16px}
 .wa{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:999px;background:#25d366;color:#0b2b16;font-weight:800;text-decoration:none;margin-top:12px}.wa:focus{outline:3px solid var(--acc);outline-offset:2px}
 .note-s{font-size:14px;color:var(--mute);margin-top:8px}
 .more{margin-top:16px;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:600 15px Inter,sans-serif;cursor:pointer}.more:hover{background:var(--acc);color:var(--panel)}.more:focus-visible{outline:3px solid #ff6b00;outline-offset:2px}
+.band:not(.hero){position:relative}
+.band.res,.band#clasificacion,.band#cuadro,.band#jugadores,.band#h2h,.band#records,.band.hist{border-top:0}
+section.band::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(#fff,#fff) 50% 0/3px 7px no-repeat,linear-gradient(transparent 6px,#fff 6px,#fff 8px,transparent 8px),#c8432f;border-block:4px solid #1f4a35}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -48,10 +51,10 @@ nav a:hover{text-decoration:underline}
 <nav><div class="wrap"><b>Tenis del Casino (no oficial)</b><a href="#clasificacion">Clasificación</a><a href="#resultados">Resultados</a><a href="#cuadro">Cuadro</a><a href="#jugadores">Jugadores</a><a href="#h2h">Comparar</a><a href="#records">Récords</a><a href="#historia">Historia</a></div></nav>
 
 <style>
-.hero{background:var(--clay);color:var(--line);position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(36px,5.4vw,58px);font-weight:800}
-.hero p{max-width:46ch;margin:14px 0 0;color:#c8d8f0}
+.hero{background:#001f5c;color:#fff;position:relative;overflow:hidden;isolation:isolate;min-height:clamp(440px,62vh,640px);display:flex;align-items:flex-end}
+.hero .wrap{width:100%;position:relative;z-index:1}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;z-index:-2}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,31,92,.92) 0%,rgba(0,31,92,.7) 45%,rgba(0,31,92,.15) 100%)}
+.hero h1{font-size:clamp(40px,6.4vw,80px);font-weight:800;line-height:1.02;max-width:12ch;margin-top:14px}
+.hero p{max-width:52ch;margin:14px 0 0;color:#dbe6f7}.hero .sum{font-size:clamp(18px,2vw,22px);color:#fff;max-width:40ch}.hero .sum b{font-weight:800;white-space:nowrap}
 .tag{display:inline-block;background:var(--ball);color:#ffffff;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:99px;margin-bottom:16px}
 .kpis{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,.8fr);gap:16px;margin-top:28px}
 .kpis div{border-top:2px solid #c8d8f0;padding-top:8px}
@@ -59,18 +62,16 @@ nav a:hover{text-decoration:underline}
 #k2{font-size:clamp(20px,2.6vw,30px);white-space:nowrap}
 .kpis span{font-size:14px;color:#c8d8f0}
 .court{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px;box-shadow:0 18px 40px rgba(0,10,40,.45)}
-@media(max-width:780px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:780px){.hero::after{background:linear-gradient(0deg,rgba(0,31,92,.95) 0%,rgba(0,31,92,.75) 60%,rgba(0,31,92,.35) 100%)}}
 </style>
 <header class="band hero">
+<img class="hero-bg" src="foto.jpg" alt="" width="1800" height="1016">
 <div class="wrap">
-<div>
 <span class="tag">Web no oficial, hecha por un socio</span>
 <h1>Liga Social de tenis <span style="white-space:nowrap">2026-2027</span></h1>
+<p class="sum">Lidera <b id="k2"></b> con <b id="k2p"></b> puntos. Se han jugado <b id="k1"></b> de los 120 partidos y <b id="k3"></b> jugadores siguen invictos.</p>
 <p>Clasificación, resultados y cuadro de la liga del Club de Tenis Casino de Puerto de Sagunto, con la historia de la liga desde 1981. Se actualiza a mano con las hojas que publica el club.</p>
 <div class="srch"><label for="q" class="sr">Buscar jugador</label><input id="q" list="qlist" placeholder="Buscar jugador…" autocomplete="off"><datalist id="qlist"></datalist></div>
-<div class="kpis"><div><strong id="k1"></strong><span>partidos jugados de 120 totales</span></div><div><strong id="k2"></strong><span>líder</span></div><div><strong id="k3"></strong><span>jugadores invictos</span></div></div>
-</div>
-<img class="court" src="foto.jpg" alt="Pista de tenis dura roja con exterior verde, junto al mar al atardecer, con raqueta y pelota" width="1800" height="1016">
 </div>
 </header>
 <style>.aviso{background:#ff6b00;color:#fff;padding:14px max(5vw,16px)}.aviso .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;font-size:15px}.aviso b{font-weight:800}</style>
@@ -264,7 +265,7 @@ nt.textContent='Clasificación final del club. Esa temporada cada partido era a 
 document.querySelectorAll('.seasons button').forEach(b=>b.addEventListener('click',()=>stand(b.dataset.s)));
 const unb=CLUB.filter(c=>c[1]&&c[4]+c[5]===0).length;
 document.getElementById('k1').textContent=M.length;
-document.getElementById('k2').textContent=full[CLUB[0][0]].split(' ')[0];
+document.getElementById('k2').textContent=full[CLUB[0][0]];document.getElementById('k2p').textContent=CLUB[0][6];
 document.getElementById('k3').textContent=unb;
 document.getElementById('upd').textContent='Última actualización: '+UPD+'.';
 const fp=document.getElementById('fp'),ps=document.getElementById('ps');
