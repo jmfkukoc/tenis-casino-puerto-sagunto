@@ -29,9 +29,10 @@ button,select,input{font:inherit;font-size:16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .srch{margin:22px 0 0;max-width:420px}.srch input{width:100%;min-height:46px;padding:10px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit}.srch input::placeholder{color:#c8d8f0}.srch input:focus{outline:3px solid #ff6b00;outline-offset:2px}
 .seasons{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}.seasons button{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:600 15px Inter,sans-serif;cursor:pointer}.seasons button[aria-pressed="true"]{background:var(--acc);color:var(--panel)}
-.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}.rec{background:var(--panel);border-radius:14px;padding:16px 18px;border-top:4px solid #ff6b00}.rec h3{font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 0 10px}.rec ol{margin:0;padding:0;list-style:none}.rec li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--rule)}.rec li:last-child{border:0}.rec li b{font-variant-numeric:tabular-nums}.rec li:first-child span{font-weight:800}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}.rec{background:var(--panel);border-radius:14px;padding:16px 18px;border-top:4px solid #ff6b00}.rec h3{font:700 15px Inter,sans-serif;color:var(--acc);margin:0 0 10px}.rec ol{margin:0;padding:0;list-style:none}.rec li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--rule)}.rec li:last-child{border:0}.rec li b{font-variant-numeric:tabular-nums}.rec li:first-child span{font-weight:800}
 .wa{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:999px;background:#25d366;color:#0b2b16;font-weight:800;text-decoration:none;margin-top:12px}.wa:focus{outline:3px solid var(--acc);outline-offset:2px}
 .note-s{font-size:14px;color:var(--mute);margin-top:8px}
+.more{margin-top:16px;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);font:600 15px Inter,sans-serif;cursor:pointer}.more:hover{background:var(--acc);color:var(--panel)}.more:focus-visible{outline:3px solid #ff6b00;outline-offset:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -44,7 +45,7 @@ nav b{font-weight:800;margin-right:auto;letter-spacing:.01em}
 nav a{color:var(--line);text-decoration:none;font:600 15px Inter,sans-serif;padding:6px 2px}
 nav a:hover{text-decoration:underline}
 </style>
-<nav><div class="wrap"><b>Tenis del Casino · no oficial</b><a href="#clasificacion">Clasificación</a><a href="#resultados">Resultados</a><a href="#cuadro">Cuadro</a><a href="#jugadores">Jugadores</a><a href="#h2h">Comparar</a><a href="#records">Récords</a><a href="#historia">Historia</a></div></nav>
+<nav><div class="wrap"><b>Tenis del Casino (no oficial)</b><a href="#clasificacion">Clasificación</a><a href="#resultados">Resultados</a><a href="#cuadro">Cuadro</a><a href="#jugadores">Jugadores</a><a href="#h2h">Comparar</a><a href="#records">Récords</a><a href="#historia">Historia</a></div></nav>
 
 <style>
 .hero{background:var(--clay);color:var(--line);position:relative;overflow:hidden}
@@ -63,7 +64,7 @@ nav a:hover{text-decoration:underline}
 <header class="band hero">
 <div class="wrap">
 <div>
-<span class="tag">Web no oficial · hecha por un socio</span>
+<span class="tag">Web no oficial, hecha por un socio</span>
 <h1>Liga Social de tenis <span style="white-space:nowrap">2026-2027</span></h1>
 <p>Clasificación, resultados y cuadro de la liga del Club de Tenis Casino de Puerto de Sagunto, con la historia de la liga desde 1981. Se actualiza a mano con las hojas que publica el club.</p>
 <div class="srch"><label for="q" class="sr">Buscar jugador</label><input id="q" list="qlist" placeholder="Buscar jugador…" autocomplete="off"><datalist id="qlist"></datalist></div>
@@ -115,9 +116,10 @@ select{min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radiu
 </style>
 <section class="band res" id="resultados"><div class="wrap">
 <h2>Resultados</h2>
-<p class="lead">Todos los partidos jugados, del más reciente al más antiguo. El ganador va en negrita y el marcador se lee desde el jugador de la izquierda.</p>
+<p class="lead">Los partidos jugados, del más reciente al más antiguo; al elegir un jugador salen todos los suyos. El ganador va en negrita y el marcador se lee desde el jugador de la izquierda.</p>
 <div class="ctrl"><label for="fp" style="align-self:center">Jugador</label><select id="fp"><option value="">Todos</option></select></div>
 <div id="days"></div>
+<button type="button" class="more" id="days-more" hidden></button>
 </div></section>
 
 <style>
@@ -138,7 +140,7 @@ select{min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radiu
 
 <style>
 .pl{background:var(--clay2);color:var(--line)}
-.pl select{border-color:var(--line);background:#8f3818;color:var(--line)}
+.pl select{border-color:var(--line);background:#001f5c;color:var(--line)}
 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);margin-top:20px}
 .big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .big div{border-top:2px solid #c8d8f0;padding-top:8px}
@@ -211,11 +213,9 @@ select{min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radiu
 <h2>Historia de la liga</h2>
 <p class="lead">Campeones y subcampeones de la Liga Social desde 1981/82, según el histórico del club, con los títulos de cada jugador en liga, Open individual, dobles y equipos.</p>
 <div class="cols">
-<div><div class="scroll"><table class="champ" id="champ"><thead><tr><th>Temporada</th><th>Campeón de liga</th><th>Subcampeón</th><th>Open individual</th></tr></thead><tbody></tbody></table></div></div>
+<div><div class="scroll"><table class="champ" id="champ" data-short="1"><thead><tr><th>Temporada</th><th>Campeón de liga</th><th>Subcampeón</th><th>Open individual</th></tr></thead><tbody></tbody></table></div><button type="button" class="more" id="champ-more"></button></div>
 <div><h3 style="margin-top:0">Más títulos</h3><div id="bars"></div>
 <div class="legend"><span><i class="bl" style="width:12px;height:12px;display:inline-block;border-radius:2px"></i>Liga</span><span><i class="bo" style="width:12px;height:12px;display:inline-block;border-radius:2px"></i>Open</span><span><i class="bd" style="width:12px;height:12px;display:inline-block;border-radius:2px"></i>Dobles</span><span><i class="bt" style="width:12px;height:12px;display:inline-block;border-radius:2px"></i>Equipos</span></div>
-<h3>Liga 2025-2026, final</h3><div class="scroll"><table class="mini" id="s2"><thead><tr><th>Pos</th><th>Jugador</th><th class="n">PJ</th><th class="n">Pts</th><th class="n">Sets ±</th></tr></thead><tbody></tbody></table></div>
-<h3>Liga 2024-2025, final</h3><div class="scroll"><table class="mini" id="s1"><thead><tr><th>Pos</th><th>Jugador</th><th class="n">PJ</th><th class="n">Pts</th><th class="n">Juegos ±</th></tr></thead><tbody></tbody></table></div>
 </div></div>
 </div></section>
 
@@ -272,9 +272,9 @@ const names=[...D.pl].sort((a,b)=>a[1].localeCompare(b[1],'es'));
 fp.innerHTML+=names.map(([k,n])=>`<option value="${esc(k)}">${esc(full[k])}</option>`).join('');
 ps.innerHTML=tab.map(r=>`<option value="${esc(r.k)}">${esc(full[r.k])}</option>`).join('');
 const scStr=x=>{const s=x.s;let t=`${s[0]}-${s[1]} ${s[2]}-${s[3]}`;if(s.length>4)t+=` ${s[4]}-${s[5]}`;return t};
-function days(){const f=fp.value;const list=M.filter(x=>!f||x.a===f||x.b===f).sort((a,b)=>a.d<b.d?1:-1);const g={};for(const x of list)(g[x.d]??=[]).push(x);
+let allDays=false;function days(){const f=fp.value;const list=M.filter(x=>!f||x.a===f||x.b===f).sort((a,b)=>a.d<b.d?1:-1);const g0={};for(const x of list)(g0[x.d]??=[]).push(x);const ks=Object.keys(g0);const lim=(f||allDays)?ks.length:4;const g={};ks.slice(0,lim).forEach(k=>g[k]=g0[k]);const mb=document.getElementById('days-more');mb.hidden=!!f||ks.length<=4;mb.textContent=allDays?'Ver solo los últimos días':`Ver todos los resultados (${list.length} partidos)`;
 document.getElementById('days').innerHTML=Object.keys(g).map(d=>`<div class="day"><h3>${esc(fmtD(d))}</h3>${g[d].map(x=>`<div class="match"><span class="${x.win===x.a?'w':''}">${esc(full[x.a])}</span><span class="sc">${esc(scStr(x))}${x.j&&x.j.startsWith('J')?`<small>${esc(x.j.replace('J','Jornada '))}</small>`:''}</span><span class="b ${x.win===x.b?'w':''}">${esc(full[x.b])}</span></div>`).join('')}</div>`).join('')||'<p>Sin partidos todavía.</p>'}
-fp.addEventListener('change',days);days();
+fp.addEventListener('change',days);document.getElementById('days-more').addEventListener('click',()=>{allDays=!allDays;days();if(!allDays)document.getElementById('resultados').scrollIntoView()});days();
 const order=CLUB.map(c=>c[0]);const cell={};
 for(const x of M){cell[x.a+'|'+x.b]=x.pa;cell[x.b+'|'+x.a]=x.pb}
 const lab={3:['G3','gw'],2:['G2','gw2'],1:['P1','gl1'],0:['P','gl']};
@@ -320,11 +320,12 @@ ca.addEventListener('change',cmp);cb.addEventListener('change',cmp);cmp();
 const tc=s=>String(s).toLowerCase().replace(/(^|[\s\-.(])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
 const H=D.hist.filter(h=>!h[0].startsWith('2026')).reverse();
 document.querySelector('#champ tbody').innerHTML=H.map(h=>{const cov=h.join(' ').includes('Covid');return `<tr><td>${esc(h[0])}</td><td><b>${esc(tc(h[1]))}</b></td><td>${esc(tc(h[2]))}</td><td>${cov?'No se jugó (Covid-19)':esc(h[3]&&h[3]!=='-'?tc(h[3]):'—')}</td></tr>`}).join('');
+const chb=document.getElementById('champ-more');const ctb=document.querySelector('#champ tbody');const crows=[...ctb.rows];const cset=()=>{const sh=document.getElementById('champ').dataset.short==='1';crows.forEach((r,k)=>r.hidden=sh&&k>=12);chb.textContent=sh?`Ver todas las temporadas, desde 1981 (${crows.length})`:'Ver solo las últimas 12';};chb.addEventListener('click',()=>{const t=document.getElementById('champ');t.dataset.short=t.dataset.short==='1'?'0':'1';cset()});cset();
 const top=D.ch.map(c=>({n:tc(c[0]),v:c.slice(1,5).map(x=>/\d/.test(x)?+x:0)})).map(c=>({...c,t:c.v.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.t-a.t).slice(0,12);
 const mx=top[0].t;const bc=['bl','bo','bd','bt'];
 document.getElementById('bars').innerHTML=top.map(c=>`<div class="bar"><span>${esc(c.n)}</span><div style="width:${c.t/mx*100}%">${c.v.map((v,i)=>v?`<i class="${bc[i]}" style="width:${v/c.t*100}%"></i>`:'').join('')}</div><b>${c.t}</b></div>`).join('');
-document.querySelector('#s2 tbody').innerHTML=D.s2.slice(0,10).map(r=>`<tr><td>${r[0]}</td><td>${esc(tc(r[1]))}</td><td class="n">${r[2]}</td><td class="n"><b>${r[7]}</b></td><td class="n">${r[10]>0?'+':''}${r[10]}</td></tr>`).join('');
-document.querySelector('#s1 tbody').innerHTML=D.s1.slice(0,10).map(r=>`<tr><td>${r[0]}</td><td>${esc(tc(r[1]))}</td><td class="n">${r[2]}</td><td class="n"><b>${r[6]}</b></td><td class="n">${r[7]>0?'+':''}${r[7]}</td></tr>`).join('');
+if(document.querySelector('#s2'))document.querySelector('#s2 tbody').innerHTML=D.s2.slice(0,10).map(r=>`<tr><td>${r[0]}</td><td>${esc(tc(r[1]))}</td><td class="n">${r[2]}</td><td class="n"><b>${r[7]}</b></td><td class="n">${r[10]>0?'+':''}${r[10]}</td></tr>`).join('');
+if(document.querySelector('#s1'))document.querySelector('#s1 tbody').innerHTML=D.s1.slice(0,10).map(r=>`<tr><td>${r[0]}</td><td>${esc(tc(r[1]))}</td><td class="n">${r[2]}</td><td class="n"><b>${r[6]}</b></td><td class="n">${r[7]>0?'+':''}${r[7]}</td></tr>`).join('');
 
 stand('27');
 // ---- récords
