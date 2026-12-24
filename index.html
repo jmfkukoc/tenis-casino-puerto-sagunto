@@ -36,7 +36,7 @@ button,select,input{font:inherit;font-size:16px}
 .band:not(.hero){position:relative}
 .band.res,.band#clasificacion,.band#cuadro,.band#jugadores,.band#h2h,.band#records,.band.hist{border-top:0}
 section.band::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(#fff,#fff) 50% 0/3px 7px no-repeat,linear-gradient(transparent 6px,#fff 6px,#fff 8px,transparent 8px),#c8432f;border-block:4px solid #1f4a35}
-.mur{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.mur figure{margin:0}.mur .w{grid-column:1/-1}.mur img{width:100%;height:auto;display:block;border-radius:6px}.mur figcaption{font-size:14px;color:var(--mute);margin-top:6px}@media(max-width:600px){.mur{grid-template-columns:1fr}}
+.muro{height:clamp(120px,18vw,220px);background:url(fondo-muro.jpg) center 40%/cover;border-block:4px solid #1f4a35}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -49,11 +49,11 @@ nav b{font-weight:800;margin-right:auto;letter-spacing:.01em}
 nav a{color:var(--line);text-decoration:none;font:600 15px Inter,sans-serif;padding:6px 2px}
 nav a:hover{text-decoration:underline}
 </style>
-<nav><div class="wrap"><b>Tenis del Casino (no oficial)</b><a href="#clasificacion">Clasificación</a><a href="#resultados">Resultados</a><a href="#cuadro">Cuadro</a><a href="#jugadores">Jugadores</a><a href="#h2h">Comparar</a><a href="#records">Récords</a><a href="#murales">Murales</a><a href="#historia">Historia</a></div></nav>
+<nav><div class="wrap"><b>Tenis del Casino (no oficial)</b><a href="#clasificacion">Clasificación</a><a href="#resultados">Resultados</a><a href="#cuadro">Cuadro</a><a href="#jugadores">Jugadores</a><a href="#h2h">Comparar</a><a href="#records">Récords</a><a href="#historia">Historia</a></div></nav>
 
 <style>
 .hero{background:#001f5c;color:#fff;position:relative;overflow:hidden;isolation:isolate;min-height:clamp(440px,62vh,640px);display:flex;align-items:flex-end}
-.hero .wrap{width:100%;position:relative;z-index:1}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;z-index:-2}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,31,92,.92) 0%,rgba(0,31,92,.7) 45%,rgba(0,31,92,.15) 100%)}
+.hero .wrap{width:100%;position:relative;z-index:1}.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%;z-index:-2}.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,31,92,.92) 0%,rgba(0,31,92,.72) 38%,rgba(0,31,92,.12) 62%,rgba(0,31,92,0) 100%)}
 .hero h1{font-size:clamp(40px,6.4vw,80px);font-weight:800;line-height:1.02;max-width:12ch;margin-top:14px}
 .hero p{max-width:52ch;margin:14px 0 0;color:#dbe6f7}.hero .sum{font-size:clamp(18px,2vw,22px);color:#fff;max-width:40ch}.hero .sum b{font-weight:800;white-space:nowrap}
 .tag{display:inline-block;background:var(--ball);color:#ffffff;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:99px;margin-bottom:16px}
@@ -66,7 +66,7 @@ nav a:hover{text-decoration:underline}
 @media(max-width:780px){.hero::after{background:linear-gradient(0deg,rgba(0,31,92,.95) 0%,rgba(0,31,92,.75) 60%,rgba(0,31,92,.35) 100%)}}
 </style>
 <header class="band hero">
-<img class="hero-bg" src="foto.jpg" alt="" width="1800" height="1016">
+<img class="hero-bg" src="foto-hero.jpg" alt="" width="1800" height="1016">
 <div class="wrap">
 <span class="tag">Web no oficial, hecha por un socio</span>
 <h1>Liga Social de tenis <span style="white-space:nowrap">2026-2027</span></h1>
@@ -212,16 +212,7 @@ select{min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radiu
 <div class="recs" id="recs"></div>
 </div></section>
 
-<section class="band" id="murales"><div class="wrap">
-<h2>Los murales del club</h2>
-<p class="lead">Los dibujos que decoran la entrada de las pistas del Casino, en la playa del Puerto de Sagunto. Fotos de un socio, diciembre de 2026.</p>
-<div class="mur">
-<figure class="w"><img src="murales/mural-cartel.jpg" alt="Cartel pintado con la palabra TENIS, una pelota y dos jugadores, con el texto Club Tenis Casino" loading="lazy"><figcaption>El cartel de encima de la puerta</figcaption></figure>
-<figure><img src="murales/mural-puerta.jpg" alt="Puerta pintada con dos jugadores, uno haciendo el signo de la victoria y otra con la raqueta al hombro" loading="lazy"><figcaption>La puerta</figcaption></figure>
-<figure><img src="murales/mural-entrada.jpg" alt="Vista de la entrada de las pistas con el muro pintado, la puerta y el cartel" loading="lazy"><figcaption>La entrada a las pistas</figcaption></figure>
-<figure class="w"><img src="murales/mural-pared.jpg" alt="Muro pintado con olas y pelotas de tenis, un jugador y una jugadora haciendo pompas" loading="lazy"><figcaption>El muro de la izquierda</figcaption></figure>
-</div>
-</div></section>
+<div class="muro" role="img" aria-label="Muro pintado de la entrada de las pistas del Casino"></div>
 <section class="band hist" id="historia"><div class="wrap">
 <h2>Historia de la liga</h2>
 <p class="lead">Campeones y subcampeones de la Liga Social desde 1981/82, según el histórico del club, con los títulos de cada jugador en liga, Open individual, dobles y equipos.</p>
