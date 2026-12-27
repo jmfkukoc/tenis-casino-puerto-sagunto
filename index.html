@@ -48,7 +48,7 @@ nav b{font-weight:800;margin-right:auto;letter-spacing:.01em}
 nav a{color:var(--line);text-decoration:none;font:600 15px Inter,sans-serif;padding:6px 2px}
 nav a:hover{text-decoration:underline}
 </style>
-<nav><div class="wrap"><b>Tenis del Casino (no oficial)</b><a href="#clasificacion">Clasificación</a><a href="#resultados">Resultados</a><a href="#cuadro">Cuadro</a><a href="#jugadores">Jugadores</a><a href="#h2h">Comparar</a><a href="#records">Récords</a><a href="#historia">Historia</a></div></nav>
+<nav><div class="wrap"><b>Tenis del Casino (no oficial)</b><a href="#clasificacion">Clasificación</a><a href="#ranking">Ranking</a><a href="#resultados">Resultados</a><a href="#cuadro">Cuadro</a><a href="#jugadores">Jugadores</a><a href="#h2h">Comparar</a><a href="#records">Récords</a><a href="#historia">Historia</a></div></nav>
 
 <style>
 .hero{background:#001f5c;color:#fff;position:relative;overflow:hidden;isolation:isolate;min-height:clamp(440px,62vh,640px);display:flex;align-items:flex-end}
@@ -102,6 +102,28 @@ nav a:hover{text-decoration:underline}
 <div class="scroll"><table class="stand" id="stand"><thead></thead><tbody></tbody></table></div>
 <p class="note-s" id="st-note"></p>
 <div class="legend"><span><i class="w3" style="width:12px;height:12px;border-radius:50%;display:inline-block"></i>Gana 2-0</span><span><i class="w2" style="width:12px;height:12px;border-radius:50%;display:inline-block"></i>Gana 2-1</span><span><i class="l1" style="width:12px;height:12px;border-radius:50%;display:inline-block"></i>Pierde 1-2</span><span><i class="l0" style="width:12px;height:12px;border-radius:50%;display:inline-block"></i>Pierde 0-2</span></div>
+</div></section>
+
+<style>
+#rk td.n,#rk th.n{text-align:right;font-variant-numeric:tabular-nums}
+#rk td:first-child{font-weight:800;white-space:nowrap}
+#rk tr.top td{background:var(--soft)}
+#rk small{display:block;color:var(--mute);font-size:13px}
+#rk .up{color:light-dark(#23733c,#7cc08a)}#rk .dn{color:light-dark(#c23a22,#f0917f)}#rk .eq{color:var(--mute)}
+#rk td:first-child span{font-size:13px;margin-left:4px}
+.fx{background:var(--panel);border-radius:14px;padding:16px 18px;margin-top:20px;border-left:4px solid #ff6b00}
+.fx h3{font-size:20px;font-weight:800;margin-bottom:8px}.fx p{margin:8px 0;max-width:80ch}
+@media(max-width:600px){#rk th,#rk td{padding:8px 5px}}
+</style>
+<section class="band" id="ranking"><div class="wrap">
+<h2>Ranking NO OFICIAL de las tres últimas ligas</h2>
+<p class="lead">Todos los jugadores de las ligas 2024-25, 2025-26 y 2026-27, ordenados por los puntos de su puesto en cada una. Se actualiza cada semana con la hoja oficial del club (última: <span id="rk-upd"></span>). Las flechas comparan con la hoja oficial anterior.</p>
+<div class="scroll"><table id="rk"><thead><tr><th>Pos</th><th>Jugador</th><th class="n">2026-27</th><th class="n">2025-26</th><th class="n">2024-25</th><th class="n">Total</th></tr></thead><tbody></tbody></table></div>
+<div class="fx"><h3>Cómo se calcula</h3>
+<p><b>Total = 50 % liga actual + 30 % liga 2025-26 + 20 % liga 2024-25.</b> El máximo es 100. En la tabla se ve el puesto de cada liga y, debajo, los puntos que aporta al total.</p>
+<p>Puntos por puesto, del 1.º al 18.º: <span id="rk-pts"></span>.</p>
+<p>La liga actual cuenta por el puesto de ahora mismo, aunque no todos hayan jugado los mismos partidos. Como en la ATP, quien no jugó una liga suma 0 en ella.</p>
+<p><b>Nota:</b> el ranking se actualizará también con la Copa si nos pasan los resultados.</p></div>
 </div></section>
 
 <style>
@@ -331,6 +353,18 @@ if(document.querySelector('#s2'))document.querySelector('#s2 tbody').innerHTML=D
 if(document.querySelector('#s1'))document.querySelector('#s1 tbody').innerHTML=D.s1.slice(0,10).map(r=>`<tr><td>${r[0]}</td><td>${esc(tc(r[1]))}</td><td class="n">${r[2]}</td><td class="n"><b>${r[6]}</b></td><td class="n">${r[7]>0?'+':''}${r[7]}</td></tr>`).join('');
 
 stand('27');
+// ---- ranking tres ligas (solo hojas oficiales). CLUB_ANT = orden de la hoja oficial anterior
+const CLUB_ANT=["FERNANDO", "TORRES ALEGRÍA", "FERNÁNDEZ", "BEAMUD", "DANI PASTOR", "SANCHO", "CABALLERO", "ALONSO", "JAIME", "NACHO A.", "JESÚS", "ANTONIO", "MARCO", "JULIO", "NIETO", "TARIFA"];
+const RKP=[100,85,75,65,58,52,46,40,35,30,26,22,18,14,10,7,4,2];
+const ranking=ord=>{const up=x=>String(x).toUpperCase(),P={};const add=(k,i,pos)=>{(P[k]??={k,pos:[0,0,0]}).pos[i]=pos};
+ord.forEach((k,i)=>add(up(k),0,i+1));D.s2.forEach(r=>add(up(r[1]),1,r[0]));D.s1.forEach(r=>add(up(r[1]),2,r[0]));
+return Object.values(P).map(p=>{const v=p.pos.map((q,i)=>q?(RKP[q-1]||0)*[5,3,2][i]:0);return {...p,v,t:v[0]+v[1]+v[2]}}).sort((a,b)=>b.t-a.t||b.v[0]-a.v[0]||b.v[1]-a.v[1])};
+{const f1=v=>(v/10).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+const now=ranking(CLUB_OFI.map(c=>c[0])),was=ranking(CLUB_ANT).map(r=>r.k);
+document.querySelector('#rk tbody').innerHTML=now.map((r,i)=>{const d=was.indexOf(r.k)-i;const ar=d>0?`<span class="up" title="Sube ${d}">▲${d}</span>`:d<0?`<span class="dn" title="Baja ${-d}">▼${-d}</span>`:'<span class="eq" title="Igual">=</span>';
+return `<tr class="${i<3?'top':''}"><td>${i+1}${ar}</td><td title="${esc(full[r.k]||r.k)}"><b>${esc(r.k)}</b></td>${r.pos.map((q,j)=>q?`<td class="n">${q}.º<small>${f1(r.v[j])}</small></td>`:'<td class="n">–</td>').join('')}<td class="n pts">${f1(r.t)}</td></tr>`}).join('');
+document.getElementById('rk-upd').textContent=UPD;document.getElementById('rk-pts').textContent=RKP.slice(0,-1).join(', ')+' y '+RKP.at(-1)}
+
 // ---- récords
 const cnt=(arr,n=3)=>arr.sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0).slice(0,n);
 const nm=k=>full[k]||tc(k);
