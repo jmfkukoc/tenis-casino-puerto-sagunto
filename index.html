@@ -274,7 +274,8 @@ select{min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radiu
 <p>Reúne los enfrentamientos de liga desde 2016-17. Los partidos no presentados, aplazados sin jugar o por abandono que el club dio por 6-0 6-0 salen como «no jugado» y no cuentan.</p>
 <p>La probabilidad de victoria es orientativa. Sale del porcentaje de juegos ganados en esta liga y de los enfrentamientos directos, donde pesan más los recientes. Siempre queda entre el 5 % y el 95 %, y solo se calcula entre jugadores de la liga actual.</p></article>
 <article id="n-rec"><h3>Récords</h3>
-<p>Los de «desde la liga 2016-17» suman Primera, Segunda y la liga actual. No cuentan los partidos no jugados ni las promociones.</p>
+<p>Los de «desde la liga 2016-17» suman Primera, Segunda y la liga actual. No cuentan los partidos no jugados ni las promociones, salvo en el porcentaje de victorias.</p>
+<p>En el <b>porcentaje de victorias</b> los no presentados sí cuentan: victoria para quien se presentó y derrota para el que no, y suman como partido jugado. Hacen falta al menos 40 partidos. Los empates cuentan como partido, no como victoria.</p>
 <p>Los 6-0 solo se cuentan en partidos en los que el rival hizo algún juego, porque un 6-0 6-0 puede ser un partido no jugado sin marcar. La mejor racha es dentro de una misma liga, por orden de jornada.</p></article>
 <article id="n-hist"><h3>Ligas anteriores</h3>
 <p>Marcadores y clasificaciones de 2016-17 a 2025-26, de las hojas del club.</p><ul>
@@ -429,14 +430,14 @@ const pctG=Object.entries(sx).filter(([k])=>st[k]&&st[k].pj>=4).map(([k,e])=>[k,
 const ligaT=D.ch.map(c=>[c[0],/\d/.test(c[1])?+c[1]:0]),allT=D.ch.map(c=>[c[0],/\d/.test(c[5])?+c[5]:0]);
 const cards=[['Más victorias (esta liga)',cnt(Object.entries(wins)),''],['Mejor racha de victorias (esta liga)',cnt(Object.entries(streak)),''],['% de juegos ganados (mín. 4 partidos)',cnt(pctG),'%'],['Más sets 6-0 (esta liga)',cnt(Object.entries(bagels)),''],['Más títulos de liga (desde 1981)',cnt(ligaT),''],['Más títulos en total (liga, Open, dobles, equipos)',cnt(allT),'']];
 document.getElementById('recs').innerHTML=cards.map(([t,l,u])=>`<div class="rec"><h3>${esc(t)}</h3><ol>${l.map(([k,v])=>`<li><span>${esc(nm(k))}</span><b>${v}${u}</b></li>`).join('')}</ol></div>`).join('');
-{const wn=Object.entries(HT).map(([k,t])=>[k,t.g]),pc=Object.entries(HT).filter(([,t])=>t.g+t.e+t.p>=40).map(([k])=>[k,hst(k).pc]),lg=Object.entries(HT).map(([k,t])=>[k,t.ss.size]);
+{const wn=Object.entries(HT).map(([k,t])=>[k,t.g]),HW=(()=>{const h=Object.fromEntries(Object.entries(HT).map(([k,t])=>[k,{g:t.g,n:t.g+t.e+t.p}]));for(const x of OM)if(x.wo&&!x.pro)for(const [k,q] of [[x.a,x.r],[x.b,inv[x.r]]]){const t=(h[k]??={g:0,n:0});t.n++;if(q==='G')t.g++}return h})(),pc=Object.entries(HW).filter(([,t])=>t.n>=40).sort((a,b)=>b[1].g/b[1].n-a[1].g/a[1].n).map(([k,t])=>[k,Math.round(t.g/t.n*100),`${t.g} de ${t.n}`]),lg=Object.entries(HT).map(([k,t])=>[k,t.ss.size]);
 const b6={},duo={},run={},best={};
 const all=[...OM.filter(x=>!x.wo&&!x.pro).map(x=>({...x,o:x.s+String(x.j).padStart(3,'0')})),...[...M].sort((a,b)=>a.d<b.d?-1:1).map((x,i)=>({s:'2026-27',a:x.a,b:x.b,sc:scStr(x),r:x.win===x.a?'G':'P',o:'2026-27'+String(i).padStart(3,'0')}))].sort((x,y)=>x.o<y.o?-1:x.o>y.o?1:0);
 for(const x of all){const d=[x.a,x.b].sort().join('|');duo[d]=(duo[d]||0)+1;
 if(x.sc){const st2=x.sc.split(' ').slice(0,2);if(!st2.every(v=>v==='6-0')&&!st2.every(v=>v==='0-6'))for(const v of st2){if(v==='6-0')b6[x.a]=(b6[x.a]||0)+1;if(v==='0-6')b6[x.b]=(b6[x.b]||0)+1}
 for(const [k,r] of [[x.a,x.r],[x.b,inv[x.r]]]){const q=k+'|'+x.s;run[q]=r==='G'?(run[q]||0)+1:0;if(run[q]>(best[k]?.[0]||0))best[k]=[run[q],x.s]}}}
 const bs=Object.entries(best).map(([k,v])=>[k,v[0],v[1]]);
-const c2=[['Más victorias',cnt(wn,5),''],['% de victorias (mín. 40 partidos)',cnt(pc,5),'%'],['Mejor racha en una liga',cnt(bs,5),''],['Más sets 6-0',cnt(Object.entries(b6),5),''],['Más ligas jugadas',cnt(lg,5),''],['Duelos más repetidos',cnt(Object.entries(duo),5),'']];
+const c2=[['Más victorias',cnt(wn,5),''],['% de victorias (mín. 40 partidos, con no presentados)',cnt(pc,5),'%'],['Mejor racha en una liga',cnt(bs,5),''],['Más sets 6-0',cnt(Object.entries(b6),5),''],['Más ligas jugadas',cnt(lg,5),''],['Duelos más repetidos',cnt(Object.entries(duo),5),'']];
 document.getElementById('recs2').innerHTML=c2.map(([t,l,u])=>`<div class="rec"><h3>${esc(t)}</h3><ol>${l.map(([k,v,x])=>`<li><span>${esc(k.split('|').map(nk).join(' – '))}${x?` <small>(${esc(x)})</small>`:''}</span><b>${v}${u}</b></li>`).join('')}</ol></div>`).join('')}
 // ---- buscador
 const qn=[...D.pl].sort((a,b)=>a[1].localeCompare(b[1],'es'));
